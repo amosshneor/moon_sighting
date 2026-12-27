@@ -1,9 +1,9 @@
 #pragma once
-#include "Dey.h"
+#include "Day.h"
 #include <iostream>
 using namespace std;
 
-class hodsh {
+class Hodesh {
 private:
     string name_hodsh;
     bool Maleh; 
@@ -11,8 +11,8 @@ private:
     int last_in_week;
     Day days[30];
 public:
-    hodsh();
-    hodsh(string, bool, int);
+    Hodesh();
+    Hodesh(string, bool, int);
     int get_last() { return last_in_week; };
     void print();
 };

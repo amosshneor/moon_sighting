@@ -1,16 +1,17 @@
 #pragma once
-#include "Shne.h"
-#include "hodsh.h"
+#include "RoshHashana.h"
+#include "Hodesh.h"
 #include <iostream>
 using namespace std;
 
 
 
-class Loch_Shne {
+class LuachShana {
 private:
-    Shne s1;
-    bool chasra, ksadra, shalma;
-    hodsh hodshim[13];
+    RoshHashana s1;
+    enum class YearType { chasra, ksadra, shalma };
+    YearType year_type;
+    Hodesh hodshim[13];
     
     const string shne_Pshuta[12] = {"tishri", "cheshvan", "kislev", "tevet", "shevat", "adar", "nisan", "iyar", "sivan", "tamuz", "av", "elul"};
     const string shne_Meuberet[13] = {"tishri", "cheshvan", "kislev", "tevet", "shevat", "adar_1", "adar_2", "nisan", "iyar", "sivan", "tamuz", "av", "elul"};
@@ -20,7 +21,7 @@ private:
 
     int sum_month_from_moled_1;
 public:
-    Loch_Shne(int year);
+    LuachShana(int year);
     void print();
     int sum_days_from_rosh_hodsh_tishri(int);
     int get_sum_month_from_moled_1(){ return sum_month_from_moled_1;};

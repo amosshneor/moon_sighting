@@ -1,14 +1,11 @@
-#include "Loch_Shne.h"
+#include "LuachShana.h"
 
-Loch_Shne ::Loch_Shne(int year) : s1(year) {
+LuachShana ::LuachShana(int year) : s1(year) {
 
     sum_month_from_moled_1 = s1.get_sum_month_from_moled_1();
 
     // קביעת השנה האם היא חסרה או כסדרה או שלמה
-    chasra = false;
-    ksadra = false;
-    shalma = false;
-    Shne s2(year + 1);
+    RoshHashana s2(year + 1);
 
     int difference;
 
@@ -27,29 +24,29 @@ Loch_Shne ::Loch_Shne(int year) : s1(year) {
     
     if(!s1.get_meuberet()){
         if (difference == 2)
-            chasra = true;
+            year_type = YearType::chasra;
         else if (difference == 3)
-            ksadra = true;
+            year_type = YearType::ksadra;
         else if (difference == 4)
-            shalma = true;
+            year_type = YearType::shalma;
     }
     else {
         if (difference == 4)
-            chasra = true;
+            year_type = YearType::chasra;
         else if (difference == 5)
-            ksadra = true;
+            year_type = YearType::ksadra;
         else if (difference == 6)
-            shalma = true;
+            year_type = YearType::shalma;
     }
 
     //////////
     
 
-    if(chasra){
+    if( year_type == YearType::chasra){
         days_in_month_Meuberet[2] = 29;
         days_in_month_Pshuta[2] = 29;
     }
-    else if(shalma){
+    else if(year_type == YearType::shalma){
         days_in_month_Meuberet[1] = 30;
         days_in_month_Pshuta[1] = 30;
     }
@@ -62,29 +59,29 @@ else {
 }
 
     if(s1.get_meuberet()){
-        hodshim[0] = hodsh(shne_Meuberet[0], days_in_month_Meuberet[0] == 30, rosh_hshana);
+        hodshim[0] = Hodesh(shne_Meuberet[0], days_in_month_Meuberet[0] == 30, rosh_hshana);
         for (int i = 1; i < 13; i++) { 
-            hodshim[i] = hodsh(shne_Meuberet[i], days_in_month_Meuberet[i] == 30, hodshim[i-1].get_last());
+            hodshim[i] = Hodesh(shne_Meuberet[i], days_in_month_Meuberet[i] == 30, hodshim[i-1].get_last());
         }
     }
     else {
-        hodshim[0] = hodsh(shne_Pshuta[0], days_in_month_Pshuta[0] == 30, rosh_hshana);
+        hodshim[0] = Hodesh(shne_Pshuta[0], days_in_month_Pshuta[0] == 30, rosh_hshana);
         for (int i = 1; i < 12; i++) {
-            hodshim[i] = hodsh(shne_Pshuta[i], days_in_month_Pshuta[i] == 30, hodshim[i-1].get_last());
+            hodshim[i] = Hodesh(shne_Pshuta[i], days_in_month_Pshuta[i] == 30, hodshim[i-1].get_last());
         }
     }
 
 }
 
 
-int Loch_Shne::get_days_in_month(int a){
+int LuachShana::get_days_in_month(int a){
 if (s1.get_meuberet())
     return days_in_month_Meuberet[a-1];
 else
     return days_in_month_Pshuta[a-1];
 }
 
-int Loch_Shne::sum_days_from_rosh_hodsh_tishri(int a){
+int LuachShana::sum_days_from_rosh_hodsh_tishri(int a){
     int sum_days = 0;
     if(s1.get_meuberet()){
         for(int i = 1; i < a; i++){
@@ -99,17 +96,17 @@ int Loch_Shne::sum_days_from_rosh_hodsh_tishri(int a){
     return sum_days;
 }
 
-void Loch_Shne::print() {
+void LuachShana::print() {
     if(s1.get_meuberet()){
         s1.print();
-        s1.print_moled_month();
+        s1.print_molad_month();
         for(int i = 0; i <= 12; i++) {
             hodshim[i].print();
         }
     }
     else {
         s1.print();
-        s1.print_moled_month();
+        s1.print_molad_month();
         for(int i = 0; i <= 11; i++) {
             hodshim[i].print();
         }
@@ -124,15 +121,15 @@ int sum_days_from_ikar(int year, int month, int day){
     const MoladTime mainTine(5,0,0); // 4938 ליל ג' ניסן
     const MoladTime mainTine_Molad(3,1,721);
     const MoladTime difference = mainTine - mainTine_Molad;
-    Shne q(year);
+    RoshHashana q(year);
     if((!q.get_meuberet() && month == 13) || month > 13 || month <=0)
     return -1;
     
-    Loch_Shne a(year);
+    LuachShana a(year);
     if(a.get_days_in_month(month) == 29 && day == 30)
     return -1;
         
-    Shne b(4938); // שנת העיקר
+    RoshHashana b(4938); // שנת העיקר
     
 
     int c =  a.get_sum_month_from_moled_1() - b.get_sum_month_from_moled_1() - 7;

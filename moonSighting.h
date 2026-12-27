@@ -4,7 +4,7 @@
 #include <cmath>
 #include <iomanip> 
 #include "Degrees.h"
-#include "Loch_Shne.h"
+#include "LuachShana.h"
 using namespace std;
 
 

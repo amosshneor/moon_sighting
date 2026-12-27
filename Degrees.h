@@ -2,7 +2,7 @@
 #include <iostream>
 #include <cmath>
 #include <iomanip>
-#include "Loch_Shne.h"
+#include "LuachShana.h"
 using namespace std;
 
 

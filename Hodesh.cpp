@@ -1,6 +1,6 @@
-#include "hodsh.h"
+#include "Hodesh.h"
 
-hodsh ::hodsh() {
+Hodesh ::Hodesh() {
     name_hodsh = "default";
     Maleh = false;
     rosh_in_week = 1;
@@ -10,7 +10,7 @@ hodsh ::hodsh() {
     }
 }
 
-hodsh ::hodsh(string name_hodsh, bool Maleh, int last_in_week) {
+Hodesh ::Hodesh(string name_hodsh, bool Maleh, int last_in_week) {
     this->name_hodsh = name_hodsh;
     this->Maleh = Maleh;
     if (last_in_week == 7)
@@ -39,7 +39,7 @@ hodsh ::hodsh(string name_hodsh, bool Maleh, int last_in_week) {
 
 
 
-void hodsh::print() {
+void Hodesh::print() {
     cout << "Name: " << name_hodsh << endl;
     cout << "Maleh: " << (Maleh ? "Yes" : "No") << endl;
     cout << "Days: " << endl;

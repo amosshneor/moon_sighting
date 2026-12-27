@@ -7,11 +7,11 @@ class MoladTime {
 private:
     long long day;
     int hour;
-    int minute;
+    int chalakim;
 public:
     MoladTime();
-    MoladTime(int dey, int hour, int minute);
-    MoladTime Time_conversion(long long totalMinutes) const;
+    MoladTime(int dey, int hour, int chalakim);
+    MoladTime Time_conversion(long long total_chalakim) const;
     MoladTime operator+(const MoladTime& other) const;
     MoladTime operator-(const MoladTime& other) const;
     MoladTime operator*(int multiplier) const;
@@ -19,7 +19,7 @@ public:
 
     long long get_day() { return day; };
     int get_hour() { return hour; };
-    int get_minute() { return minute; };
+    int get_chalakim() { return chalakim; };
     
 
     /*    
@@ -33,7 +33,7 @@ public:
     */
 
     void print() const;
-    friend class Shne;
+    friend class RoshHashana;
 };
 
   // הלכות קידוש החודש פרק ו //
